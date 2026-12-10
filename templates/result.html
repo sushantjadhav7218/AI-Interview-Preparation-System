@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Result | AI Interview Prep</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="bg-[#f7f7f5] text-slate-800 min-h-screen">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="border-b border-slate-200 bg-[#f7f7f5]">
+
+    <div class="max-w-7xl mx-auto px-6 py-4">
+
+        <div class="flex items-center justify-between">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl
+                            bg-slate-900 text-white
+                            flex items-center justify-center">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div>
+
+                    <h1 class="font-bold text-lg text-slate-900">
+                        AI Interview Prep
+                    </h1>
+
+                    <p class="text-xs text-slate-500">
+                        Interview Evaluation
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="flex items-center gap-2
+                      text-sm font-semibold
+                      text-slate-600
+                      hover:text-slate-900">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <section class="text-center mb-10">
+
+        <div class="inline-flex items-center gap-2
+                    px-4 py-2
+                    rounded-full
+                    bg-white
+                    border border-slate-200
+                    text-sm text-slate-500">
+
+            <span class="w-2 h-2
+                         bg-green-500
+                         rounded-full"></span>
+
+            Interview Completed
+
+        </div>
+
+
+        <h1 class="text-3xl md:text-4xl
+                   font-bold
+                   text-slate-900
+                   mt-5">
+
+            AI Interview Result
+
+        </h1>
+
+
+        <p class="text-slate-500 mt-2">
+
+            Well done, {{ full_name }}.
+            Here is your interview performance.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         INTERVIEW INFORMATION
+    ================================================== -->
+
+    <section class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-6
+                    shadow-sm
+                    mb-8">
+
+        <div class="grid grid-cols-2
+                    md:grid-cols-4
+                    gap-6">
+
+
+            <div>
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wide
+                          text-slate-400">
+
+                    Role
+
+                </p>
+
+                <p class="font-bold
+                          text-slate-900
+                          mt-1">
+
+                    {{ role }}
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wide
+                          text-slate-400">
+
+                    Language
+
+                </p>
+
+                <p class="font-bold
+                          text-slate-900
+                          mt-1">
+
+                    {{ language }}
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wide
+                          text-slate-400">
+
+                    Difficulty
+
+                </p>
+
+                <p class="font-bold
+                          text-slate-900
+                          mt-1">
+
+                    {{ difficulty }}
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wide
+                          text-slate-400">
+
+                    Questions
+
+                </p>
+
+                <p class="font-bold
+                          text-slate-900
+                          mt-1">
+
+                    {{ attempted_questions }}
+                    /
+                    {{ total_questions }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SCORE CARDS
+    ================================================== -->
+
+    <section class="grid
+                    grid-cols-1
+                    md:grid-cols-3
+                    gap-6
+                    mb-8">
+
+
+        <!-- OVERALL SCORE -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm">
+
+            <div class="flex items-center
+                        justify-between">
+
+                <div>
+
+                    <p class="text-sm
+                              text-slate-500">
+
+                        Overall Score
+
+                    </p>
+
+                    <p class="text-4xl
+                              font-bold
+                              text-slate-900
+                              mt-2">
+
+                        {{ overall_score|round(1) }}
+
+                        <span class="text-lg
+                                     text-slate-400">
+
+                            /100
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-slate-900
+                            text-white
+                            flex items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TECHNICAL SCORE -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm">
+
+            <div class="flex items-center
+                        justify-between">
+
+                <div>
+
+                    <p class="text-sm
+                              text-slate-500">
+
+                        Technical Score
+
+                    </p>
+
+                    <p class="text-4xl
+                              font-bold
+                              text-slate-900
+                              mt-2">
+
+                        {{ technical_score|round(1) }}
+
+                        <span class="text-lg
+                                     text-slate-400">
+
+                            /100
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-slate-100
+                            text-slate-700
+                            flex items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-code"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACCURACY -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm">
+
+            <div class="flex items-center
+                        justify-between">
+
+                <div>
+
+                    <p class="text-sm
+                              text-slate-500">
+
+                        Answer Accuracy
+
+                    </p>
+
+                    <p class="text-4xl
+                              font-bold
+                              text-slate-900
+                              mt-2">
+
+                        {{ answer_accuracy|round(1) }}
+
+                        <span class="text-lg
+                                     text-slate-400">
+
+                            %
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-slate-100
+                            text-slate-700
+                            flex items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PERFORMANCE BAR
+    ================================================== -->
+
+    <section class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm
+                    mb-8">
+
+        <div class="flex items-center
+                    justify-between
+                    mb-3">
+
+            <h2 class="font-bold
+                       text-lg
+                       text-slate-900">
+
+                Overall Performance
+
+            </h2>
+
+
+            <span class="font-bold
+                         text-slate-900">
+
+                {{ overall_score|round(1) }}%
+
+            </span>
+
+        </div>
+
+
+        <div class="w-full
+                    h-4
+                    bg-slate-100
+                    rounded-full
+                    overflow-hidden">
+
+            <div class="h-full
+                        bg-slate-900
+                        rounded-full
+                        transition-all"
+
+                 style="width: {{ overall_score }}%;">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         STRENGTHS + WEAKNESSES
+    ================================================== -->
+
+    <section class="grid
+                    grid-cols-1
+                    md:grid-cols-2
+                    gap-6
+                    mb-8">
+
+
+        <!-- STRENGTHS -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm">
+
+            <div class="flex items-center gap-3 mb-5">
+
+                <div class="w-10 h-10
+                            rounded-lg
+                            bg-slate-900
+                            text-white
+                            flex items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <h2 class="text-lg
+                           font-bold
+                           text-slate-900">
+
+                    Your Strengths
+
+                </h2>
+
+            </div>
+
+
+            {% if strengths %}
+
+                <div class="space-y-3">
+
+                    {% for strength in strengths %}
+
+                    <div class="flex items-start gap-3">
+
+                        <i class="fa-solid
+                                  fa-circle-check
+                                  text-green-600
+                                  mt-1"></i>
+
+                        <p class="text-sm
+                                  text-slate-600">
+
+                            {{ strength }}
+
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="text-sm text-slate-500">
+                    No specific strengths were identified.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- WEAKNESSES -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    p-7
+                    shadow-sm">
+
+            <div class="flex items-center gap-3 mb-5">
+
+                <div class="w-10 h-10
+                            rounded-lg
+                            bg-slate-100
+                            text-slate-700
+                            flex items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                </div>
+
+                <h2 class="text-lg
+                           font-bold
+                           text-slate-900">
+
+                    Areas to Improve
+
+                </h2>
+
+            </div>
+
+
+            {% if weaknesses %}
+
+                <div class="space-y-3">
+
+                    {% for weakness in weaknesses %}
+
+                    <div class="flex items-start gap-3">
+
+                        <i class="fa-solid
+                                  fa-circle-exclamation
+                                  text-orange-500
+                                  mt-1"></i>
+
+                        <p class="text-sm
+                                  text-slate-600">
+
+                            {{ weakness }}
+
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="text-sm text-slate-500">
+                    No major weaknesses identified.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         AI RECOMMENDATION
+    ================================================== -->
+
+    <section class="bg-slate-900
+                    text-white
+                    rounded-2xl
+                    p-7
+                    mb-8">
+
+        <div class="flex items-start gap-4">
+
+            <div class="w-12 h-12
+                        shrink-0
+                        rounded-xl
+                        bg-white/10
+                        flex items-center
+                        justify-center">
+
+                <i class="fa-solid fa-robot text-xl"></i>
+
+            </div>
+
+
+            <div>
+
+                <h2 class="text-xl
+                           font-bold">
+
+                    AI Recommendation
+
+                </h2>
+
+
+                <p class="text-slate-300
+                          text-sm
+                          leading-7
+                          mt-3">
+
+                    {{ recommendation }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         QUESTION-WISE PERFORMANCE
+    ================================================== -->
+
+    <section class="mb-10">
+
+        <div class="mb-5">
+
+            <h2 class="text-2xl
+                       font-bold
+                       text-slate-900">
+
+                Question-wise Evaluation
+
+            </h2>
+
+            <p class="text-sm
+                      text-slate-500
+                      mt-1">
+
+                Detailed AI evaluation of your answers.
+
+            </p>
+
+        </div>
+
+
+        <div class="space-y-5">
+
+            {% for answer in answers %}
+
+            <div class="bg-white
+                        border border-slate-200
+                        rounded-2xl
+                        p-6
+                        shadow-sm">
+
+
+                <!-- QUESTION TOP -->
+
+                <div class="flex
+                            flex-col
+                            sm:flex-row
+                            sm:items-center
+                            sm:justify-between
+                            gap-3
+                            mb-5">
+
+                    <div>
+
+                        <p class="text-xs
+                                  uppercase
+                                  tracking-wide
+                                  text-slate-400">
+
+                            Question {{ loop.index }}
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-3">
+
+
+                        {% if answer.correct %}
+
+                        <span class="px-3 py-1
+                                     rounded-lg
+                                     bg-green-50
+                                     text-green-700
+                                     text-xs
+                                     font-bold">
+
+                            <i class="fa-solid
+                                      fa-check mr-1"></i>
+
+                            Correct
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="px-3 py-1
+                                     rounded-lg
+                                     bg-red-50
+                                     text-red-700
+                                     text-xs
+                                     font-bold">
+
+                            <i class="fa-solid
+                                      fa-xmark mr-1"></i>
+
+                            Needs Improvement
+
+                        </span>
+
+                        {% endif %}
+
+
+                        <span class="px-4 py-1
+                                     rounded-lg
+                                     bg-slate-900
+                                     text-white
+                                     text-sm
+                                     font-bold">
+
+                            {{ answer.score }}/100
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STUDENT ANSWER -->
+
+                <div class="mb-5">
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wide
+                              font-bold
+                              text-slate-400
+                              mb-2">
+
+                        Your Answer
+
+                    </p>
+
+
+                    <div class="bg-slate-50
+                                border border-slate-200
+                                rounded-xl
+                                p-4">
+
+                        <p class="text-sm
+                                  text-slate-700
+                                  leading-7
+                                  whitespace-pre-wrap">
+
+                            {{ answer.student_answer }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI FEEDBACK -->
+
+                {% if answer.feedback %}
+
+                <div class="bg-[#fafaf9]
+                            border border-slate-200
+                            rounded-xl
+                            p-4">
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wide
+                              font-bold
+                              text-slate-400
+                              mb-2">
+
+                        AI Feedback
+
+                    </p>
+
+                    <p class="text-sm
+                              text-slate-600
+                              leading-7">
+
+                        {{ answer.feedback }}
+
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- IMPROVED ANSWER -->
+
+                {% if answer.improved_answer %}
+
+                <div class="mt-4
+                            bg-slate-900
+                            rounded-xl
+                            p-5">
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wide
+                              font-bold
+                              text-slate-400
+                              mb-2">
+
+                        Suggested Improved Answer
+
+                    </p>
+
+                    <p class="text-sm
+                              text-slate-200
+                              leading-7
+                              whitespace-pre-wrap">
+
+                        {{ answer.improved_answer }}
+
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         BUTTONS
+    ================================================== -->
+
+    <section class="flex
+                    flex-col
+                    sm:flex-row
+                    justify-center
+                    gap-4
+                    pb-10">
+
+
+        <a href="{{ url_for('dashboard') }}"
+           class="inline-flex
+                  items-center
+                  justify-center
+                  gap-2
+                  px-7 py-3.5
+                  rounded-xl
+                  bg-slate-900
+                  text-white
+                  font-semibold
+                  hover:bg-slate-700
+                  transition">
+
+            <i class="fa-solid fa-house"></i>
+
+            Back to Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('history') }}"
+           class="inline-flex
+                  items-center
+                  justify-center
+                  gap-2
+                  px-7 py-3.5
+                  rounded-xl
+                  border border-slate-300
+                  bg-white
+                  text-slate-800
+                  font-semibold
+                  hover:bg-slate-50
+                  transition">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Interview History
+
+        </a>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="border-t border-slate-200">
+
+    <div class="max-w-7xl mx-auto px-6 py-7
+                flex flex-col sm:flex-row
+                items-center justify-between gap-3">
+
+        <p class="text-sm text-slate-500">
+
+            AI Interview Preparation System
+
+        </p>
+
+        <p class="text-sm text-slate-400">
+
+            AI-powered interview evaluation
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | AI Interview Preparation System</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="bg-[#f7f7f5] text-slate-800 min-h-screen">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="w-full border-b border-slate-200 bg-[#f7f7f5]/90 backdrop-blur-md sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+
+        <!-- LOGO -->
+
+        <a href="{{ url_for('dashboard') }}"
+           class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-bold text-xl leading-tight text-slate-900">
+
+                    AI Interview Prep
+
+                </p>
+
+                <p class="text-xs text-slate-500 mt-1">
+
+                    Preparation System
+
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="hidden md:flex items-center gap-7">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="text-slate-500 hover:text-slate-900 transition">
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('history') }}"
+               class="text-slate-500 hover:text-slate-900 transition">
+
+                History
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}"
+               class="font-semibold text-slate-900">
+
+                Profile
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-100 transition">
+
+                <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="max-w-4xl mx-auto px-6 py-10">
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="mb-10">
+
+
+        <div class="flex items-center gap-3 text-sm text-slate-500">
+
+            <a href="{{ url_for('profile') }}"
+               class="hover:text-slate-900 transition">
+
+                Profile
+
+            </a>
+
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+
+            <span class="text-slate-900 font-medium">
+
+                Edit Profile
+
+            </span>
+
+        </div>
+
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-sm text-slate-500 mt-6">
+
+            <i class="fa-solid fa-user-pen"></i>
+
+            Account Settings
+
+        </div>
+
+
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mt-6">
+
+            Edit Profile
+
+        </h1>
+
+
+        <p class="text-slate-500 text-lg mt-3">
+
+            Update your personal, professional, and academic information.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- ================= FLASH MESSAGES ================= -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="mb-6 px-5 py-4 rounded-xl border flex items-center gap-3
+
+                    {% if category == 'success' %}
+
+                        bg-green-50 border-green-200 text-green-700
+
+                    {% elif category == 'danger' %}
+
+                        bg-red-50 border-red-200 text-red-700
+
+                    {% else %}
+
+                        bg-yellow-50 border-yellow-200 text-yellow-700
+
+                    {% endif %}
+
+                ">
+
+                    {% if category == 'success' %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    {% elif category == 'danger' %}
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    {% endif %}
+
+
+                    <span>
+
+                        {{ message }}
+
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- ================= PROFILE FORM CARD ================= -->
+
+    <section class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+
+
+        <!-- CARD HEADER -->
+
+        <div class="px-8 py-7 border-b border-slate-100">
+
+
+            <div class="flex items-center gap-4">
+
+
+                <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-slate-900">
+
+                        Personal Information
+
+                    </h2>
+
+
+                    <p class="text-sm text-slate-500 mt-1">
+
+                        Update the information associated with your account.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= FORM ================= -->
+
+        <form method="POST"
+              action="{{ url_for('edit_profile') }}"
+              class="p-8">
+
+
+            <!-- ================= BASIC INFORMATION ================= -->
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                <!-- FULL NAME -->
+
+                <div>
+
+                    <label for="full_name"
+                           class="block text-sm font-semibold text-slate-700 mb-2">
+
+                        Full Name
+
+                    </label>
+
+
+                    <div class="relative">
+
+                        <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            value="{{ user.full_name or '' }}"
+                            required
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label for="email"
+                           class="block text-sm font-semibold text-slate-700 mb-2">
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="relative">
+
+                        <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ user.email or '' }}"
+                            required
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= ACCOUNT TYPE ================= -->
+
+            <div class="mt-7">
+
+
+                <label for="user_type"
+                       class="block text-sm font-semibold text-slate-700 mb-2">
+
+                    Account Type
+
+                </label>
+
+
+                <div class="relative">
+
+
+                    <i class="fa-solid fa-user-tag absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+
+
+                    <select
+                        id="user_type"
+                        name="user_type"
+                        required
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition appearance-none"
+                    >
+
+
+                        <option value="Student"
+
+                            {% if user.user_type == "Student" %}
+                                selected
+                            {% endif %}
+
+                        >
+
+                            Student
+
+                        </option>
+
+
+                        <option value="Working Professional"
+
+                            {% if user.user_type == "Working Professional" %}
+                                selected
+                            {% endif %}
+
+                        >
+
+                            Working Professional
+
+                        </option>
+
+
+                        <option value="Job Seeker"
+
+                            {% if user.user_type == "Job Seeker" %}
+                                selected
+                            {% endif %}
+
+                        >
+
+                            Job Seeker
+
+                        </option>
+
+
+                        <option value="Other"
+
+                            {% if user.user_type == "Other" %}
+                                selected
+                            {% endif %}
+
+                        >
+
+                            Other
+
+                        </option>
+
+
+                    </select>
+
+
+                    <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= ACADEMIC INFORMATION ================= -->
+
+            <div id="studentFields"
+                 class="mt-10 pt-8 border-t border-slate-100">
+
+
+                <!-- SECTION HEADING -->
+
+                <div class="mb-7">
+
+
+                    <div class="flex items-center gap-3">
+
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3 class="text-xl font-bold text-slate-900">
+
+                                Academic Information
+
+                            </h3>
+
+
+                            <p class="text-sm text-slate-500 mt-1">
+
+                                Add your educational details.
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- COLLEGE -->
+
+                <div class="mb-6">
+
+
+                    <label for="college"
+                           class="block text-sm font-semibold text-slate-700 mb-2">
+
+                        College
+
+                    </label>
+
+
+                    <div class="relative">
+
+
+                        <i class="fa-solid fa-building-columns absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+
+                        <input
+                            type="text"
+                            id="college"
+                            name="college"
+                            value="{{ user.college or '' }}"
+                            placeholder="Enter your college name"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                    <!-- BRANCH -->
+
+                    <div>
+
+
+                        <label for="branch"
+                               class="block text-sm font-semibold text-slate-700 mb-2">
+
+                            Branch
+
+                        </label>
+
+
+                        <div class="relative">
+
+
+                            <i class="fa-solid fa-code absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+
+                            <input
+                                type="text"
+                                id="branch"
+                                name="branch"
+                                value="{{ user.branch or '' }}"
+                                placeholder="e.g. Computer Science"
+                                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- GRADUATION YEAR -->
+
+                    <div>
+
+
+                        <label for="graduation_year"
+                               class="block text-sm font-semibold text-slate-700 mb-2">
+
+                            Graduation Year
+
+                        </label>
+
+
+                        <div class="relative">
+
+
+                            <i class="fa-regular fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+
+                            <input
+                                type="number"
+                                id="graduation_year"
+                                name="graduation_year"
+                                value="{{ user.graduation_year or '' }}"
+                                placeholder="e.g. 2027"
+                                min="2000"
+                                max="2100"
+                                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= FORM BUTTONS ================= -->
+
+            <div class="mt-10 pt-7 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
+
+
+                <a href="{{ url_for('profile') }}"
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-semibold transition shadow-sm"
+                >
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-slate-200 mt-16">
+
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+
+        <p class="text-sm text-slate-500">
+
+            © 2026 AI Interview Preparation System
+
+        </p>
+
+        <p class="text-xs text-slate-400 mt-2">
+
+            Built with Flask • MySQL • Groq AI • Tailwind CSS
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    const userType =
+        document.getElementById("user_type");
+
+
+    const studentFields =
+        document.getElementById("studentFields");
+
+
+    const college =
+        document.getElementById("college");
+
+
+    const branch =
+        document.getElementById("branch");
+
+
+    const graduationYear =
+        document.getElementById("graduation_year");
+
+
+
+    function updateStudentFields() {
+
+        if (userType.value === "Student") {
+
+            studentFields.style.display = "block";
+
+            college.required = true;
+
+            branch.required = true;
+
+            graduationYear.required = true;
+
+        }
+
+        else {
+
+            studentFields.style.display = "none";
+
+            college.required = false;
+
+            branch.required = false;
+
+            graduationYear.required = false;
+
+        }
+
+    }
+
+
+
+    userType.addEventListener(
+        "change",
+        updateStudentFields
+    );
+
+
+    updateStudentFields();
+
+</script>
+
+
+</body>
+
+</html>

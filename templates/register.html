@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | AI Interview Preparation System</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body class="bg-[#f7f7f5] text-slate-800 min-h-screen">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="w-full border-b border-slate-200 bg-[#f7f7f5]/90 backdrop-blur-md">
+
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+        <!-- LOGO -->
+
+        <a
+            href="/"
+            class="flex items-center gap-3 font-bold text-xl text-slate-800"
+        >
+
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+            AI Interview Prep
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="hidden md:flex items-center gap-8">
+
+            <a
+                href="/"
+                class="text-slate-500 hover:text-slate-900 transition"
+            >
+                Home
+            </a>
+
+            <a
+                href="/login"
+                class="text-slate-500 hover:text-slate-900 transition"
+            >
+                Login
+            </a>
+
+            <a
+                href="/register"
+                class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-700 transition"
+            >
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= REGISTER SECTION ================= -->
+
+<section class="min-h-[calc(100vh-85px)] flex items-center justify-center px-6 py-16">
+
+    <div class="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center">
+
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="hidden lg:block">
+
+
+            <!-- BADGE -->
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm text-slate-500 shadow-sm">
+
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+
+                AI-Powered Interview Practice
+
+            </div>
+
+
+            <!-- HEADING -->
+
+            <h1 class="text-5xl xl:text-6xl font-bold tracking-tight leading-tight mt-8 text-slate-900">
+
+                Start preparing for
+
+                <br>
+
+                <span class="text-slate-500">
+
+                    your next interview.
+
+                </span>
+
+            </h1>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="text-lg text-slate-500 leading-8 mt-7 max-w-xl">
+
+                Create your account and practice technical interviews
+                with AI-powered evaluation. Improve your answers,
+                identify weak areas, and track your progress.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="space-y-5 mt-10 max-w-xl">
+
+
+                <div class="flex items-start gap-4">
+
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 shadow-sm">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-semibold text-slate-800">
+
+                            Practice Real Interviews
+
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-1">
+
+                            Answer role-based technical interview questions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex items-start gap-4">
+
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 shadow-sm">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-semibold text-slate-800">
+
+                            Get AI Feedback
+
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-1">
+
+                            Understand your strengths and areas to improve.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex items-start gap-4">
+
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 shadow-sm">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-semibold text-slate-800">
+
+                            Track Your Progress
+
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-1">
+
+                            Review your interview history and improve over time.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= REGISTER CARD ================= -->
+
+        <div class="w-full max-w-lg mx-auto">
+
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
+
+
+                <!-- MOBILE BADGE -->
+
+                <div class="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 text-sm text-slate-500 mb-7">
+
+                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+
+                    AI-Powered Interview Practice
+
+                </div>
+
+
+                <!-- HEADING -->
+
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+
+                    Create your account
+
+                </h2>
+
+
+                <p class="text-slate-500 mt-3 mb-8">
+
+                    Start practicing smarter and prepare with confidence.
+
+                </p>
+
+
+                <!-- REGISTER FORM -->
+
+                <form action="/register" method="POST" class="space-y-5">
+
+
+                    <!-- FULL NAME -->
+
+                    <div>
+
+                        <label class="block text-sm font-medium text-slate-700 mb-2">
+
+                            Full Name
+
+                        </label>
+
+
+                        <div class="relative">
+
+                            <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input
+                                type="text"
+                                name="fullname"
+                                placeholder="Enter your full name"
+                                required
+                                class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100 transition"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div>
+
+                        <label class="block text-sm font-medium text-slate-700 mb-2">
+
+                            Email Address
+
+                        </label>
+
+
+                        <div class="relative">
+
+                            <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                                class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100 transition"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div>
+
+                        <label class="block text-sm font-medium text-slate-700 mb-2">
+
+                            Password
+
+                        </label>
+
+
+                        <div class="relative">
+
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                                class="w-full pl-12 pr-12 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100 transition"
+                            >
+
+                            <button
+                                type="button"
+                                onclick="togglePassword('password', 'passwordEye')"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                            >
+
+                                <i
+                                    id="passwordEye"
+                                    class="fa-regular fa-eye"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div>
+
+                        <label class="block text-sm font-medium text-slate-700 mb-2">
+
+                            Confirm Password
+
+                        </label>
+
+
+                        <div class="relative">
+
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input
+                                id="confirmPassword"
+                                type="password"
+                                name="confirm_password"
+                                placeholder="Confirm your password"
+                                required
+                                class="w-full pl-12 pr-12 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100 transition"
+                            >
+
+                            <button
+                                type="button"
+                                onclick="togglePassword('confirmPassword', 'confirmEye')"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                            >
+
+                                <i
+                                    id="confirmEye"
+                                    class="fa-regular fa-eye"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="w-full py-4 rounded-xl bg-slate-900 text-white font-semibold text-base hover:bg-slate-700 active:scale-[0.99] transition"
+                    >
+
+                        Create Account
+
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                    </button>
+
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="mt-8 pt-7 border-t border-slate-100 text-center">
+
+                    <p class="text-slate-500">
+
+                        Already have an account?
+
+                        <a
+                            href="/login"
+                            class="font-semibold text-slate-900 hover:underline ml-1"
+                        >
+
+                            Login
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-slate-200 py-7 text-center">
+
+    <p class="text-sm text-slate-500">
+
+        © 2026 AI Interview Preparation System
+
+    </p>
+
+</footer>
+
+
+<!-- ================= PASSWORD TOGGLE SCRIPT ================= -->
+
+<script>
+
+function togglePassword(inputId, iconId) {
+
+    const input =
+        document.getElementById(inputId);
+
+    const icon =
+        document.getElementById(iconId);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    }
+
+    else {
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

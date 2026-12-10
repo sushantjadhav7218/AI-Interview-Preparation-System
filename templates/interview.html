@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview | Question</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="bg-slate-100 min-h-screen text-slate-800">
+
+
+<!-- =====================================================
+     FIXED NAVBAR
+===================================================== -->
+
+<nav class="fixed top-0 left-0 w-full
+            bg-white border-b border-slate-200
+            z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-10 h-10
+                            bg-slate-800
+                            rounded-lg
+                            flex items-center
+                            justify-center
+                            text-white
+                            text-xl">
+
+                    🤖
+
+                </div>
+
+
+                <div>
+
+                    <h1 class="font-bold text-lg text-slate-900">
+
+                        AI Interview Prep
+
+                    </h1>
+
+                    <p class="text-xs text-slate-500">
+
+                        Live Interview Session
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CANDIDATE -->
+
+            <div class="flex items-center gap-3">
+
+                <div class="text-right hidden sm:block">
+
+                    <p class="text-sm font-semibold text-slate-800">
+
+                        {{ user.full_name }}
+
+                    </p>
+
+                    <p class="text-xs text-slate-500">
+
+                        Candidate
+
+                    </p>
+
+                </div>
+
+
+                <div class="w-10 h-10
+                            bg-slate-800
+                            text-white
+                            rounded-full
+                            flex items-center
+                            justify-center
+                            font-bold">
+
+                    {{ user.full_name[0] | upper }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     FIXED INTERVIEW STATUS BAR
+===================================================== -->
+
+<div class="fixed
+            top-[73px]
+            left-0
+            w-full
+            bg-slate-100
+            border-b
+            border-slate-200
+            z-40">
+
+    <div class="max-w-7xl mx-auto px-6 py-3">
+
+
+        <div class="bg-white
+                    border
+                    border-slate-200
+                    rounded-xl
+                    px-5 py-3
+                    shadow-sm">
+
+
+            <div class="flex
+                        flex-col
+                        md:flex-row
+                        md:items-center
+                        md:justify-between
+                        gap-4">
+
+
+                <!-- QUESTION PROGRESS -->
+
+                <div class="min-w-[120px]">
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wide
+                              text-slate-500
+                              font-semibold">
+
+                        Interview Progress
+
+                    </p>
+
+
+                    <div class="flex items-center gap-3 mt-1">
+
+                        <span class="text-xl
+                                     font-bold
+                                     text-slate-900">
+
+                            {{ current_question }}
+
+                        </span>
+
+
+                        <span class="text-slate-400">
+
+                            /
+
+                        </span>
+
+
+                        <span class="text-slate-500">
+
+                            {{ total_questions }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PROGRESS BAR -->
+
+                <div class="flex-1 max-w-xl">
+
+                    <div class="flex
+                                justify-between
+                                text-xs
+                                text-slate-500
+                                mb-2">
+
+                        <span>
+
+                            Question Progress
+
+                        </span>
+
+
+                        <span>
+
+                            {{ ((current_question / total_questions) * 100) | round(0) }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="w-full
+                                h-2.5
+                                bg-slate-200
+                                rounded-full
+                                overflow-hidden">
+
+                        <div class="h-full
+                                    bg-slate-800
+                                    rounded-full
+                                    transition-all
+                                    duration-300"
+
+                             style="width: {{ ((current_question / total_questions) * 100) }}%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TIMER -->
+
+                <div class="flex
+                            items-center
+                            justify-center
+                            gap-3
+                            bg-slate-800
+                            text-white
+                            px-5 py-2.5
+                            rounded-xl
+                            shadow-sm">
+
+
+                    <div>
+
+                        <p class="text-xs
+                                  text-slate-300
+                                  font-medium">
+
+                            Time Remaining
+
+                        </p>
+
+
+                        <p id="timer"
+                           class="text-2xl
+                                  font-bold
+                                  tabular-nums">
+
+                            01:30
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="text-xl">
+
+                        ⏱
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+
+     pt-[210px] gives space for fixed navbar and timer
+===================================================== -->
+
+<main class="max-w-7xl
+             mx-auto
+             px-6
+             pt-[210px]
+             pb-24">
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+
+        <!-- =================================================
+             LEFT SIDEBAR
+        ================================================== -->
+
+        <aside class="lg:col-span-1">
+
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-xl
+                        p-5
+                        lg:sticky
+                        lg:top-[210px]">
+
+
+                <!-- AI INTERVIEWER -->
+
+                <div class="flex items-center gap-3">
+
+
+                    <div class="w-12 h-12
+                                bg-slate-800
+                                rounded-xl
+                                flex
+                                items-center
+                                justify-center
+                                text-2xl">
+
+                        🤖
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="font-bold text-slate-900">
+
+                            AI Interviewer
+
+                        </h2>
+
+
+                        <p class="text-xs text-green-600">
+
+                            ● Active
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border-t
+                            border-slate-200
+                            my-5">
+
+                </div>
+
+
+
+                <!-- QUESTION DETAILS -->
+
+                <div class="space-y-5">
+
+
+                    <!-- QUESTION TYPE -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  uppercase
+                                  tracking-wide
+                                  text-slate-400
+                                  font-semibold">
+
+                            Question Type
+
+                        </p>
+
+
+                        <p class="mt-1
+                                  font-semibold
+                                  text-slate-800">
+
+                            {{ question.question_type }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- CATEGORY -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  uppercase
+                                  tracking-wide
+                                  text-slate-400
+                                  font-semibold">
+
+                            Category
+
+                        </p>
+
+
+                        <p class="mt-1
+                                  font-semibold
+                                  text-slate-800">
+
+                            {{ question.category | default('Technical') }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- DIFFICULTY -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  uppercase
+                                  tracking-wide
+                                  text-slate-400
+                                  font-semibold">
+
+                            Difficulty
+
+                        </p>
+
+
+                        <span class="inline-block
+                                     mt-2
+                                     px-3 py-1
+                                     bg-slate-100
+                                     text-slate-700
+                                     rounded-lg
+                                     text-sm
+                                     font-medium">
+
+                            {{ question.difficulty }}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- LANGUAGE -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  uppercase
+                                  tracking-wide
+                                  text-slate-400
+                                  font-semibold">
+
+                            Language
+
+                        </p>
+
+
+                        <p class="mt-1
+                                  font-semibold
+                                  text-slate-800">
+
+                            {{ question.language }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INTERVIEW TIP -->
+
+                <div class="mt-7
+                            bg-slate-50
+                            border
+                            border-slate-200
+                            rounded-xl
+                            p-4">
+
+                    <p class="text-sm
+                              font-semibold
+                              text-slate-800">
+
+                        💡 Interview Tip
+
+                    </p>
+
+
+                    <p class="text-xs
+                              leading-relaxed
+                              text-slate-500
+                              mt-2">
+
+                        Give a clear answer. Explain the concept and
+                        use an example when possible.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             QUESTION AREA
+        ================================================== -->
+
+        <section class="lg:col-span-3">
+
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-xl
+                        p-6
+                        md:p-8">
+
+
+                <!-- QUESTION HEADER -->
+
+                <div class="flex
+                            items-center
+                            justify-between
+                            gap-4
+                            mb-6">
+
+
+                    <div>
+
+                        <p class="text-sm
+                                  text-slate-500
+                                  font-semibold">
+
+                            Question {{ current_question }}
+
+                        </p>
+
+
+                        <h2 class="text-xl
+                                   font-bold
+                                   text-slate-900
+                                   mt-1">
+
+                            Interview Question
+
+                        </h2>
+
+                    </div>
+
+
+                    <span class="px-3 py-1
+                                 bg-slate-100
+                                 border
+                                 border-slate-200
+                                 text-slate-700
+                                 rounded-lg
+                                 text-xs
+                                 font-semibold">
+
+                        {{ question.question_type }}
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- QUESTION -->
+
+                <div class="bg-slate-50
+                            border-l-4
+                            border-slate-800
+                            p-6
+                            rounded-r-xl">
+
+                    <p class="text-lg
+                              leading-8
+                              font-medium
+                              text-slate-800">
+
+                        {{ question.question }}
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- ANSWER FORM -->
+
+                <form id="answerForm"
+                      method="POST"
+                      class="mt-7">
+
+
+                    <div class="flex
+                                items-center
+                                justify-between
+                                mb-3">
+
+
+                        <label for="studentAnswer"
+                               class="text-sm
+                                      font-semibold
+                                      text-slate-800">
+
+                            Your Answer
+
+                        </label>
+
+
+                        <span class="text-xs
+                                     text-slate-400">
+
+                            Explain your answer clearly
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- TEXTAREA -->
+
+                    <textarea
+                        id="studentAnswer"
+                        name="student_answer"
+                        rows="8"
+                        placeholder="Write your answer here..."
+                        class="w-full
+                               min-h-[250px]
+                               border-2
+                               border-slate-300
+                               rounded-xl
+                               p-5
+                               text-sm
+                               leading-7
+                               resize-y
+                               focus:outline-none
+                               focus:ring-2
+                               focus:ring-slate-500
+                               focus:border-slate-700"
+                    ></textarea>
+
+
+
+                    <!-- BUTTON -->
+
+                    <div class="flex
+                                flex-col
+                                sm:flex-row
+                                sm:items-center
+                                sm:justify-between
+                                gap-4
+                                mt-5">
+
+
+                        <p class="text-xs
+                                  text-slate-500">
+
+                            ✨ Your answer will be securely submitted and
+                            evaluated by the AI after the interview.
+
+                        </p>
+
+
+                        <button
+                            id="submitButton"
+                            type="submit"
+                            class="bg-slate-800
+                                   hover:bg-slate-900
+                                   text-white
+                                   px-8 py-3.5
+                                   rounded-xl
+                                   text-sm
+                                   font-semibold
+                                   transition
+                                   whitespace-nowrap">
+
+                            Submit & Next →
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="border-t
+               border-slate-200
+               bg-white">
+
+    <div class="max-w-7xl
+                mx-auto
+                px-6
+                py-6
+                flex
+                flex-col
+                sm:flex-row
+                justify-between
+                gap-3
+                text-sm
+                text-slate-500">
+
+        <p>
+            AI Interview Preparation System
+        </p>
+
+
+        <p>
+            Answer carefully • Stay focused • Good luck
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     TIMER JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    const questionType =
+        "{{ question.question_type | default('Technical') }}";
+
+    const category =
+        "{{ question.category | default('Technical') }}";
+
+
+    // DEFAULT TIME = 90 SECONDS
+
+    let questionTime = 90;
+
+
+    // HR = 60 SECONDS
+
+    if (
+        questionType.toLowerCase() === "hr" ||
+        category.toLowerCase() === "hr"
+    ) {
+
+        questionTime = 60;
+
+    }
+
+
+    // CODING = 180 SECONDS
+
+    else if (
+        questionType.toLowerCase() === "coding" ||
+        category.toLowerCase() === "coding"
+    ) {
+
+        questionTime = 180;
+
+    }
+
+
+    let timeLeft = questionTime;
+
+    let submitted = false;
+
+
+    const timer =
+        document.getElementById("timer");
+
+    const form =
+        document.getElementById("answerForm");
+
+    const button =
+        document.getElementById("submitButton");
+
+
+    function formatTime(seconds) {
+
+        const minutes =
+            Math.floor(seconds / 60);
+
+        const remaining =
+            seconds % 60;
+
+        return (
+            String(minutes).padStart(2, "0")
+            + ":"
+            + String(remaining).padStart(2, "0")
+        );
+
+    }
+
+
+    // INITIAL TIMER
+
+    timer.textContent =
+        formatTime(timeLeft);
+
+
+    // START TIMER
+
+    const interval =
+        setInterval(function () {
+
+            timeLeft--;
+
+            if (timeLeft < 0) {
+
+                timeLeft = 0;
+
+            }
+
+
+            timer.textContent =
+                formatTime(timeLeft);
+
+
+            // LAST 20 SECONDS
+
+            if (
+                timeLeft <= 20 &&
+                timeLeft > 10
+            ) {
+
+                timer.classList.add(
+                    "text-orange-400"
+                );
+
+            }
+
+
+            // LAST 10 SECONDS
+
+            if (
+                timeLeft <= 10 &&
+                timeLeft > 0
+            ) {
+
+                timer.classList.remove(
+                    "text-orange-400"
+                );
+
+                timer.classList.add(
+                    "text-red-400"
+                );
+
+            }
+
+
+            // TIME OVER
+
+            if (timeLeft <= 0) {
+
+                clearInterval(interval);
+
+
+                if (!submitted) {
+
+                    submitted = true;
+
+                    timer.textContent =
+                        "00:00";
+
+
+                    button.disabled = true;
+
+                    button.classList.add(
+                        "opacity-60",
+                        "cursor-not-allowed"
+                    );
+
+
+                    button.textContent =
+                        "Time Over...";
+
+
+                    // AUTOMATIC SUBMIT
+
+                    form.submit();
+
+                }
+
+            }
+
+        }, 1000);
+
+
+
+    // MANUAL SUBMIT
+
+    form.addEventListener(
+        "submit",
+        function () {
+
+            if (submitted) {
+
+                return;
+
+            }
+
+
+            submitted = true;
+
+            clearInterval(interval);
+
+
+            button.disabled = true;
+
+
+            button.classList.add(
+                "opacity-60",
+                "cursor-not-allowed"
+            );
+
+
+            button.textContent =
+                "Submitting...";
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview System</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: [
+                            'Inter',
+                            'ui-sans-serif',
+                            'system-ui',
+                            'sans-serif'
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+
+<body class="bg-white text-gray-900 font-sans">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="border-b border-gray-200 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+        <div class="h-20 flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a href="{{ url_for('home') }}"
+               class="flex items-center gap-3">
+
+                <div class="w-10 h-10
+                            rounded-lg
+                            bg-gray-900
+                            text-white
+                            flex items-center
+                            justify-center
+                            font-bold
+                            text-lg">
+
+                    AI
+
+                </div>
+
+
+                <div>
+
+                    <h1 class="text-lg
+                               font-semibold
+                               tracking-tight">
+
+                        AI Interview System
+
+                    </h1>
+
+                    <p class="text-xs
+                              text-gray-500">
+
+                        Smart Interview Practice
+
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="hidden md:flex
+                        items-center
+                        gap-8">
+
+                <a href="#features"
+                   class="text-sm
+                          text-gray-600
+                          hover:text-gray-900
+                          transition">
+
+                    Features
+
+                </a>
+
+
+                <a href="#how-it-works"
+                   class="text-sm
+                          text-gray-600
+                          hover:text-gray-900
+                          transition">
+
+                    How It Works
+
+                </a>
+
+
+                <a href="{{ url_for('login') }}"
+                   class="text-sm
+                          font-medium
+                          text-gray-900
+                          border
+                          border-gray-300
+                          px-5
+                          py-2.5
+                          rounded-lg
+                          hover:bg-gray-50
+                          transition">
+
+                    Login
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="relative
+                overflow-hidden
+                bg-gray-50">
+
+
+    <!-- subtle background -->
+
+    <div class="absolute
+                inset-0
+                pointer-events-none">
+
+        <div class="absolute
+                    top-10
+                    left-1/2
+                    -translate-x-1/2
+                    w-[700px]
+                    h-[300px]
+                    bg-gray-200
+                    rounded-full
+                    blur-3xl
+                    opacity-30">
+
+        </div>
+
+    </div>
+
+
+    <div class="relative
+                max-w-7xl
+                mx-auto
+                px-6
+                lg:px-8">
+
+
+        <div class="min-h-[650px]
+                    flex
+                    items-center
+                    justify-center
+                    text-center">
+
+
+            <div class="max-w-4xl">
+
+
+                <!-- SMALL LABEL -->
+
+                <div class="inline-flex
+                            items-center
+                            gap-2
+                            px-4
+                            py-2
+                            rounded-full
+                            border
+                            border-gray-200
+                            bg-white
+                            text-sm
+                            text-gray-600
+                            shadow-sm
+                            mb-8">
+
+                    <span class="w-2 h-2
+                                 rounded-full
+                                 bg-green-500">
+                    </span>
+
+                    AI-Powered Interview Practice
+
+                </div>
+
+
+
+                <!-- HEADING -->
+
+                <h2 class="text-5xl
+                           sm:text-6xl
+                           lg:text-7xl
+                           font-bold
+                           tracking-tight
+                           leading-tight
+                           text-gray-950">
+
+                    Prepare for your
+                    <br>
+
+                    <span class="text-gray-500">
+
+                        next interview.
+
+                    </span>
+
+                </h2>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="mt-7
+                          text-lg
+                          sm:text-xl
+                          text-gray-600
+                          leading-relaxed
+                          max-w-2xl
+                          mx-auto">
+
+                    Practice technical interviews,
+                    improve your answers, and
+                    understand your performance
+                    with intelligent feedback.
+
+                </p>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="mt-10
+                            flex
+                            flex-col
+                            sm:flex-row
+                            justify-center
+                            gap-4">
+
+
+                    <a href="{{ url_for('login') }}"
+                       class="inline-flex
+                              items-center
+                              justify-center
+                              gap-2
+                              px-7
+                              py-3.5
+                              rounded-lg
+                              bg-gray-900
+                              text-white
+                              font-medium
+                              shadow-sm
+                              hover:bg-black
+                              transition">
+
+                        Start Interview
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-5 h-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+
+                        </svg>
+
+                    </a>
+
+
+
+                    <a href="{{ url_for('register') }}"
+                       class="inline-flex
+                              items-center
+                              justify-center
+                              px-7
+                              py-3.5
+                              rounded-lg
+                              bg-white
+                              border
+                              border-gray-300
+                              text-gray-900
+                              font-medium
+                              hover:bg-gray-100
+                              transition">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- TRUST TEXT -->
+
+                <p class="mt-6
+                          text-sm
+                          text-gray-500">
+
+                    No complicated setup.
+                    Start practicing in minutes.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section id="features"
+         class="py-24
+                bg-white">
+
+
+    <div class="max-w-7xl
+                mx-auto
+                px-6
+                lg:px-8">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="max-w-2xl
+                    mx-auto
+                    text-center
+                    mb-16">
+
+
+            <p class="text-sm
+                      font-semibold
+                      uppercase
+                      tracking-wider
+                      text-gray-500">
+
+                Features
+
+            </p>
+
+
+            <h3 class="mt-3
+                       text-3xl
+                       sm:text-4xl
+                       font-bold
+                       tracking-tight">
+
+                Everything you need
+                to practice better.
+
+            </h3>
+
+
+            <p class="mt-4
+                      text-gray-600
+                      leading-relaxed">
+
+                A simple platform to help you
+                prepare, practice, and improve
+                your interview performance.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE GRID -->
+
+        <div class="grid
+                    md:grid-cols-3
+                    gap-6">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="rounded-2xl
+                        border
+                        border-gray-200
+                        p-8
+                        hover:shadow-lg
+                        transition
+                        bg-white">
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-gray-100
+                            flex
+                            items-center
+                            justify-center
+                            mb-6">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-6 h-6 text-gray-800"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="1.8"
+                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4v12a2 2 0 01-2 2z"/>
+
+                    </svg>
+
+                </div>
+
+
+                <h4 class="text-xl
+                           font-semibold">
+
+                    Technical Questions
+
+                </h4>
+
+
+                <p class="mt-3
+                          text-gray-600
+                          leading-relaxed">
+
+                    Practice programming,
+                    technical, HR, and
+                    interview questions
+                    based on your selected role.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="rounded-2xl
+                        border
+                        border-gray-200
+                        p-8
+                        hover:shadow-lg
+                        transition
+                        bg-white">
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-gray-100
+                            flex
+                            items-center
+                            justify-center
+                            mb-6">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-6 h-6 text-gray-800"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="1.8"
+                              d="M9 17v-2a4 4 0 018 0v2m-4-10a3 3 0 110 6 3 3 0 010-6z"/>
+
+                    </svg>
+
+                </div>
+
+
+                <h4 class="text-xl
+                           font-semibold">
+
+                    AI Evaluation
+
+                </h4>
+
+
+                <p class="mt-3
+                          text-gray-600
+                          leading-relaxed">
+
+                    Receive scores, strengths,
+                    weaknesses, missing topics,
+                    and suggestions to improve
+                    your answers.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="rounded-2xl
+                        border
+                        border-gray-200
+                        p-8
+                        hover:shadow-lg
+                        transition
+                        bg-white">
+
+
+                <div class="w-12 h-12
+                            rounded-xl
+                            bg-gray-100
+                            flex
+                            items-center
+                            justify-center
+                            mb-6">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-6 h-6 text-gray-800"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="1.8"
+                              d="M3 3v18h18M7 16l4-5 3 3 5-7"/>
+
+                    </svg>
+
+                </div>
+
+
+                <h4 class="text-xl
+                           font-semibold">
+
+                    Track Your Progress
+
+                </h4>
+
+
+                <p class="mt-3
+                          text-gray-600
+                          leading-relaxed">
+
+                    Review previous interviews,
+                    scores, accuracy, and
+                    performance history from
+                    your dashboard.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section id="how-it-works"
+         class="py-24
+                bg-gray-50">
+
+
+    <div class="max-w-6xl
+                mx-auto
+                px-6
+                lg:px-8">
+
+
+        <div class="text-center
+                    mb-16">
+
+            <p class="text-sm
+                      font-semibold
+                      uppercase
+                      tracking-wider
+                      text-gray-500">
+
+                How It Works
+
+            </p>
+
+
+            <h3 class="mt-3
+                       text-3xl
+                       sm:text-4xl
+                       font-bold">
+
+                Three simple steps.
+
+            </h3>
+
+        </div>
+
+
+
+        <div class="grid
+                    md:grid-cols-3
+                    gap-10">
+
+
+            <!-- STEP 1 -->
+
+            <div class="text-center">
+
+                <div class="mx-auto
+                            w-12 h-12
+                            rounded-full
+                            bg-gray-900
+                            text-white
+                            flex
+                            items-center
+                            justify-center
+                            font-semibold">
+
+                    01
+
+                </div>
+
+
+                <h4 class="mt-5
+                           text-lg
+                           font-semibold">
+
+                    Choose Interview
+
+                </h4>
+
+
+                <p class="mt-2
+                          text-gray-600
+                          text-sm
+                          leading-relaxed">
+
+                    Select your role,
+                    programming language,
+                    difficulty, and
+                    number of questions.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 2 -->
+
+            <div class="text-center">
+
+                <div class="mx-auto
+                            w-12 h-12
+                            rounded-full
+                            bg-gray-900
+                            text-white
+                            flex
+                            items-center
+                            justify-center
+                            font-semibold">
+
+                    02
+
+                </div>
+
+
+                <h4 class="mt-5
+                           text-lg
+                           font-semibold">
+
+                    Answer Questions
+
+                </h4>
+
+
+                <p class="mt-2
+                          text-gray-600
+                          text-sm
+                          leading-relaxed">
+
+                    Answer each question
+                    within the given time
+                    just like a real interview.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 3 -->
+
+            <div class="text-center">
+
+                <div class="mx-auto
+                            w-12 h-12
+                            rounded-full
+                            bg-gray-900
+                            text-white
+                            flex
+                            items-center
+                            justify-center
+                            font-semibold">
+
+                    03
+
+                </div>
+
+
+                <h4 class="mt-5
+                           text-lg
+                           font-semibold">
+
+                    Get Feedback
+
+                </h4>
+
+
+                <p class="mt-2
+                          text-gray-600
+                          text-sm
+                          leading-relaxed">
+
+                    See your score,
+                    strengths, weaknesses,
+                    accuracy, and
+                    recommendations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="py-24
+                bg-gray-900
+                text-white">
+
+
+    <div class="max-w-4xl
+                mx-auto
+                px-6
+                text-center">
+
+
+        <h3 class="text-3xl
+                   sm:text-4xl
+                   font-bold
+                   tracking-tight">
+
+            Ready to practice?
+
+        </h3>
+
+
+        <p class="mt-4
+                  text-gray-400
+                  text-lg">
+
+            Start your first mock interview
+            and improve your confidence.
+
+        </p>
+
+
+        <a href="{{ url_for('login') }}"
+           class="inline-flex
+                  mt-8
+                  px-7
+                  py-3.5
+                  rounded-lg
+                  bg-white
+                  text-gray-900
+                  font-medium
+                  hover:bg-gray-100
+                  transition">
+
+            Start Interview
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="border-t
+               border-gray-200
+               bg-white">
+
+
+    <div class="max-w-7xl
+                mx-auto
+                px-6
+                lg:px-8">
+
+
+        <div class="py-8
+                    flex
+                    flex-col
+                    sm:flex-row
+                    items-center
+                    justify-between
+                    gap-4">
+
+
+            <p class="text-sm
+                      text-gray-500">
+
+                © 2026 AI Interview System
+
+            </p>
+
+
+            <div class="flex
+                        items-center
+                        gap-6">
+
+                <a href="{{ url_for('login') }}"
+                   class="text-sm
+                          text-gray-500
+                          hover:text-gray-900">
+
+                    Login
+
+                </a>
+
+
+                <a href="{{ url_for('register') }}"
+                   class="text-sm
+                          text-gray-500
+                          hover:text-gray-900">
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

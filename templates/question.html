@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Question | AI Interview Prep</title>
+
+
+    <!-- =====================================================
+         TAILWIND CSS
+    ====================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- =====================================================
+         CODEMIRROR CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+
+
+    <!-- =====================================================
+         CUSTOM CSS
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           CODEMIRROR
+        ====================================================== */
+
+        .CodeMirror {
+
+            height: 400px;
+
+            width: 100%;
+
+            border-radius: 14px;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            border: 1px solid #cbd5e1;
+
+            font-family:
+                Menlo,
+                Monaco,
+                Consolas,
+                "Courier New",
+                monospace;
+
+        }
+
+
+        /* =====================================================
+           VIOLATION SHAKE
+        ====================================================== */
+
+        @keyframes violationShake {
+
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+
+        }
+
+
+        .violation-shake {
+
+            animation:
+                violationShake
+                0.4s
+                ease-in-out;
+
+        }
+
+
+        /* =====================================================
+           TIMER PULSE
+        ====================================================== */
+
+        @keyframes timerPulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        .timer-warning {
+
+            animation:
+                timerPulse
+                1s
+                infinite;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-[#f7f7f5] text-slate-800 min-h-screen">
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="w-full
+           border-b
+           border-slate-200
+           bg-[#f7f7f5]/95
+           backdrop-blur-md
+           sticky
+           top-0
+           z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-slate-900
+                            text-white
+                            flex
+                            items-center
+                            justify-center">
+
+                    <i class="fa-solid fa-robot text-lg"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h1 class="font-bold
+                               text-lg
+                               text-slate-900">
+
+                        AI Interview Prep
+
+                    </h1>
+
+
+                    <p class="text-xs text-slate-500">
+
+                        Live Interview Session
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CANDIDATE -->
+
+            <div class="flex items-center gap-3">
+
+                <div class="text-right hidden sm:block">
+
+                    <p class="text-sm
+                              font-semibold
+                              text-slate-800">
+
+                        {{ user.full_name }}
+
+                    </p>
+
+
+                    <p class="text-xs text-slate-500">
+
+                        Candidate
+
+                    </p>
+
+                </div>
+
+
+                <div class="w-11 h-11
+                            bg-slate-900
+                            text-white
+                            rounded-full
+                            flex
+                            items-center
+                            justify-center
+                            font-bold">
+
+                    {{ user.full_name[0] | upper }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     VIOLATION NOTIFICATION
+========================================================= -->
+
+<div id="violationBox"
+     class="hidden
+            fixed
+            top-20
+            right-5
+            z-[100]
+            w-[360px]
+            max-w-[calc(100%-40px)]
+            bg-red-50
+            border
+            border-red-300
+            rounded-2xl
+            shadow-2xl
+            p-5">
+
+    <div class="flex items-start gap-4">
+
+
+        <div class="w-11 h-11
+                    shrink-0
+                    rounded-xl
+                    bg-red-600
+                    text-white
+                    flex
+                    items-center
+                    justify-center">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+
+        <div class="flex-1">
+
+            <h3 class="font-bold text-red-800">
+
+                Interview Rule Violation
+
+            </h3>
+
+
+            <p id="violationMessage"
+               class="text-sm
+                      text-red-700
+                      mt-1
+                      leading-6">
+
+                Warning
+
+            </p>
+
+
+            <div class="mt-3
+                        text-xs
+                        font-semibold
+                        text-red-600">
+
+                Violations:
+
+                <span id="violationCount">
+                    0
+                </span>
+
+                / 3
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     INTERVIEW CANCELLED OVERLAY
+========================================================= -->
+
+<div id="cancelOverlay"
+     class="hidden
+            fixed
+            inset-0
+            z-[200]
+            bg-slate-950/80
+            backdrop-blur-sm
+            items-center
+            justify-center
+            px-6">
+
+    <div class="bg-white
+                rounded-3xl
+                max-w-md
+                w-full
+                p-8
+                text-center
+                shadow-2xl">
+
+
+        <div class="w-16 h-16
+                    mx-auto
+                    rounded-2xl
+                    bg-red-100
+                    text-red-600
+                    flex
+                    items-center
+                    justify-center
+                    text-2xl">
+
+            <i class="fa-solid fa-ban"></i>
+
+        </div>
+
+
+        <h2 class="text-2xl
+                   font-bold
+                   text-slate-900
+                   mt-5">
+
+            Interview Cancelled
+
+        </h2>
+
+
+        <p class="text-slate-500
+                  mt-3
+                  leading-6">
+
+            You crossed the maximum number of interview rule violations.
+
+        </p>
+
+
+        <p class="text-sm
+                  text-slate-400
+                  mt-3">
+
+            Redirecting to dashboard...
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="max-w-7xl mx-auto px-6 py-8 pb-20">
+
+
+    <!-- =====================================================
+         INTERVIEW HEADER
+    ====================================================== -->
+
+    <section class="mb-8">
+
+        <div class="flex
+                    flex-col
+                    lg:flex-row
+                    lg:items-end
+                    lg:justify-between
+                    gap-6">
+
+
+            <div>
+
+                <div class="inline-flex
+                            items-center
+                            gap-2
+                            px-4 py-2
+                            rounded-full
+                            bg-white
+                            border
+                            border-slate-200
+                            text-sm
+                            text-slate-500">
+
+                    <span class="w-2 h-2
+                                 bg-green-500
+                                 rounded-full">
+                    </span>
+
+                    AI Interview In Progress
+
+                </div>
+
+
+                <h1 class="text-3xl
+                           md:text-4xl
+                           font-bold
+                           tracking-tight
+                           text-slate-900
+                           mt-5">
+
+                    Interview Question
+
+                </h1>
+
+
+                <p class="text-slate-500 mt-2">
+
+                    Read the question carefully and provide your best answer.
+
+                </p>
+
+            </div>
+
+
+            <!-- TIMER -->
+
+            <div id="timerContainer"
+                 class="bg-white
+                        border
+                        border-slate-200
+                        rounded-2xl
+                        px-6 py-4
+                        shadow-sm
+                        flex
+                        items-center
+                        gap-4
+                        sticky
+                        top-20
+                        z-40">
+
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-slate-100
+                            flex
+                            items-center
+                            justify-center
+                            text-slate-700">
+
+                    <i class="fa-regular fa-clock text-lg"></i>
+
+                </div>
+
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wide
+                              font-semibold
+                              text-slate-400">
+
+                        Time Remaining
+
+                    </p>
+
+
+                    <p id="timer"
+                       class="text-2xl
+                              font-bold
+                              text-slate-900
+                              tabular-nums">
+
+                        01:30
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PROGRESS CARD
+    ====================================================== -->
+
+    <section class="bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                    mb-8
+                    shadow-sm">
+
+
+        <div class="flex
+                    flex-col
+                    md:flex-row
+                    md:items-center
+                    gap-6">
+
+
+            <!-- QUESTION NUMBER -->
+
+            <div class="flex
+                        items-center
+                        gap-4">
+
+                <div class="w-14 h-14
+                            rounded-2xl
+                            bg-slate-900
+                            text-white
+                            flex
+                            items-center
+                            justify-center
+                            font-bold
+                            text-lg">
+
+                    {{ current_question }}
+
+                </div>
+
+
+                <div>
+
+                    <p class="text-sm
+                              font-semibold
+                              text-slate-900">
+
+                        Question
+                        {{ current_question }}
+                        of
+                        {{ total_questions }}
+
+                    </p>
+
+
+                    <p class="text-sm
+                              text-slate-500
+                              mt-1">
+
+                        Complete all questions to receive your AI evaluation.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="flex-1 md:ml-auto">
+
+                <div class="flex
+                            justify-between
+                            text-sm
+                            mb-2">
+
+                    <span class="text-slate-500">
+
+                        Interview Progress
+
+                    </span>
+
+
+                    <span class="font-semibold text-slate-900">
+
+                        {{ ((current_question / total_questions) * 100) | round(0) }}%
+
+                    </span>
+
+                </div>
+
+
+                <div class="w-full
+                            h-3
+                            bg-slate-100
+                            rounded-full
+                            overflow-hidden">
+
+                    <div class="h-full
+                                bg-slate-900
+                                rounded-full
+                                transition-all
+                                duration-500"
+
+                         style="width: {{ ((current_question / total_questions) * 100) }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         INTERVIEW CONTENT
+    ====================================================== -->
+
+    <div class="grid
+                grid-cols-1
+                lg:grid-cols-4
+                gap-8">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="lg:col-span-1">
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-2xl
+                        p-6
+                        shadow-sm
+                        lg:sticky
+                        lg:top-24">
+
+
+                <!-- AI INTERVIEWER -->
+
+                <div class="flex items-center gap-4">
+
+                    <div class="w-12 h-12
+                                rounded-xl
+                                bg-slate-900
+                                text-white
+                                flex
+                                items-center
+                                justify-center">
+
+                        <i class="fa-solid fa-robot text-xl"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="font-bold text-slate-900">
+
+                            AI Interviewer
+
+                        </h2>
+
+
+                        <p class="text-xs text-green-600 mt-1">
+
+                            <i class="fa-solid fa-circle text-[8px]"></i>
+
+                            Active
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border-t
+                            border-slate-100
+                            my-6">
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <h3 class="text-xs
+                           uppercase
+                           tracking-wider
+                           font-bold
+                           text-slate-400
+                           mb-5">
+
+                    Question Details
+
+                </h3>
+
+
+                <div class="space-y-5">
+
+
+                    <!-- TYPE -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  text-slate-400
+                                  mb-1">
+
+                            Question Type
+
+                        </p>
+
+
+                        <p class="font-semibold text-slate-800">
+
+                            {{ question.question_type }}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  text-slate-400
+                                  mb-1">
+
+                            Category
+
+                        </p>
+
+
+                        <p class="font-semibold text-slate-800">
+
+                            {{ question.category | default('Technical', true) }}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- DIFFICULTY -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  text-slate-400
+                                  mb-2">
+
+                            Difficulty
+
+                        </p>
+
+
+                        <span class="inline-flex
+                                     items-center
+                                     px-3 py-1.5
+                                     rounded-lg
+                                     bg-slate-100
+                                     text-slate-700
+                                     text-sm
+                                     font-semibold">
+
+                            {{ question.difficulty }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- LANGUAGE -->
+
+                    <div>
+
+                        <p class="text-xs
+                                  text-slate-400
+                                  mb-1">
+
+                            Language
+
+                        </p>
+
+
+                        <p class="font-semibold text-slate-800">
+
+                            {{ question.language }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERVIEW TIP -->
+
+                <div class="mt-8
+                            p-4
+                            rounded-xl
+                            bg-slate-50
+                            border
+                            border-slate-200">
+
+                    <div class="flex items-start gap-3">
+
+                        <i class="fa-solid
+                                  fa-lightbulb
+                                  text-slate-700
+                                  mt-1">
+                        </i>
+
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-bold
+                                      text-slate-800">
+
+                                Interview Tip
+
+                            </p>
+
+
+                            <p class="text-xs
+                                      leading-relaxed
+                                      text-slate-500
+                                      mt-1">
+
+                                Give a clear answer. Explain the concept and use an example when possible.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANTI CHEATING INFO -->
+
+                <div class="mt-5
+                            p-4
+                            rounded-xl
+                            bg-amber-50
+                            border
+                            border-amber-200">
+
+                    <div class="flex items-start gap-3">
+
+                        <i class="fa-solid
+                                  fa-shield-halved
+                                  text-amber-600
+                                  mt-1">
+                        </i>
+
+
+                        <div>
+
+                            <p class="text-sm
+                                      font-bold
+                                      text-amber-800">
+
+                                Interview Rules
+
+                            </p>
+
+
+                            <p class="text-xs
+                                      leading-relaxed
+                                      text-amber-700
+                                      mt-1">
+
+                                Do not switch tabs, copy, paste or leave the interview window.
+
+                            </p>
+
+
+                            <p class="text-xs
+                                      font-semibold
+                                      text-amber-800
+                                      mt-2">
+
+                                Maximum violations: 3
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             QUESTION SECTION
+        ================================================== -->
+
+        <section class="lg:col-span-3">
+
+            <div class="bg-white
+                        border
+                        border-slate-200
+                        rounded-2xl
+                        p-6
+                        md:p-8
+                        shadow-sm">
+
+
+                <!-- QUESTION HEADER -->
+
+                <div class="flex
+                            flex-col
+                            sm:flex-row
+                            sm:items-start
+                            sm:justify-between
+                            gap-4
+                            mb-7">
+
+                    <div>
+
+                        <p class="text-sm
+                                  font-semibold
+                                  text-slate-500">
+
+                            QUESTION {{ current_question }}
+
+                        </p>
+
+
+                        <h2 class="text-2xl
+                                   md:text-3xl
+                                   font-bold
+                                   text-slate-900
+                                   mt-2">
+
+                            Answer the following question
+
+                        </h2>
+
+                    </div>
+
+
+                    <span class="inline-flex
+                                 items-center
+                                 self-start
+                                 px-4 py-2
+                                 rounded-xl
+                                 bg-slate-100
+                                 text-slate-700
+                                 text-sm
+                                 font-semibold">
+
+                        {{ question.question_type }}
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- QUESTION BOX -->
+
+                <div class="rounded-2xl
+                            border
+                            border-slate-200
+                            bg-[#fafaf9]
+                            p-6
+                            md:p-8">
+
+                    <div class="flex gap-4">
+
+                        <div class="w-10 h-10
+                                    shrink-0
+                                    rounded-xl
+                                    bg-slate-900
+                                    text-white
+                                    flex
+                                    items-center
+                                    justify-center">
+
+                            <i class="fa-solid fa-question"></i>
+
+                        </div>
+
+
+                        <p class="text-lg
+                                  md:text-xl
+                                  leading-8
+                                  font-medium
+                                  text-slate-800
+                                  pt-1">
+
+                            {{ question.question }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ANSWER FORM
+                ================================================== -->
+
+                <form id="answerForm"
+                      method="POST"
+                      class="mt-8">
+
+
+                    <!-- ANSWER HEADER -->
+
+                    <div class="flex
+                                flex-col
+                                sm:flex-row
+                                sm:items-center
+                                sm:justify-between
+                                gap-2
+                                mb-3">
+
+
+                        <label for="studentAnswer"
+                               class="text-base
+                                      font-bold
+                                      text-slate-900">
+
+                            Your Answer
+
+                        </label>
+
+
+                        <span class="text-sm text-slate-400">
+
+                            {% if question.question_type|lower == "coding" %}
+
+                                Write and submit your code
+
+                            {% else %}
+
+                                Explain your answer clearly
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         CODING QUESTION
+                    ================================================== -->
+
+                    {% if question.question_type|lower == "coding" %}
+
+
+                        <!-- CODEMIRROR -->
+
+                        <div id="codeEditor"
+                             class="w-full
+                                    border
+                                    border-slate-300
+                                    rounded-2xl
+                                    overflow-hidden">
+
+                        </div>
+
+
+                        <!--
+                             Hidden textarea
+
+                             Flask receives:
+                             student_answer
+                        -->
+
+                        <textarea
+                            id="studentAnswer"
+                            name="student_answer"
+                            style="display:none;"
+                        ></textarea>
+
+
+                    {% else %}
+
+
+                        <!-- =================================================
+                             THEORY / HR
+                        ================================================== -->
+
+                        <textarea
+                            id="studentAnswer"
+                            name="student_answer"
+                            rows="10"
+                            placeholder="Write your answer here..."
+                            class="w-full
+                                   min-h-[250px]
+                                   border
+                                   border-slate-300
+                                   rounded-2xl
+                                   p-5
+                                   text-slate-800
+                                   leading-7
+                                   resize-none
+                                   outline-none
+                                   transition
+                                   focus:ring-2
+                                   focus:ring-slate-900
+                                   focus:border-slate-900
+                                   placeholder:text-slate-400"
+                        ></textarea>
+
+
+                    {% endif %}
+
+
+
+                    <!-- ANSWER FOOTER -->
+
+                    <div class="mt-5
+                                flex
+                                flex-col
+                                sm:flex-row
+                                sm:items-center
+                                sm:justify-between
+                                gap-5">
+
+
+                        <div class="flex
+                                    items-start
+                                    gap-3
+                                    text-sm
+                                    text-slate-500">
+
+
+                            <i class="fa-solid
+                                      fa-wand-magic-sparkles
+                                      text-slate-400
+                                      mt-1">
+                            </i>
+
+
+                            <p>
+
+                                Your answer will be submitted and evaluated by the AI.
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            id="submitButton"
+                            type="submit"
+                            class="shrink-0
+                                   inline-flex
+                                   items-center
+                                   justify-center
+                                   gap-2
+                                   bg-slate-900
+                                   hover:bg-slate-700
+                                   text-white
+                                   px-7
+                                   py-3.5
+                                   rounded-xl
+                                   font-semibold
+                                   transition
+                                   shadow-sm">
+
+                            <span>
+
+                                {% if current_question == total_questions %}
+
+                                    Finish Interview
+
+                                {% else %}
+
+                                    Submit & Next
+
+                                {% endif %}
+
+                            </span>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="border-t
+               border-slate-200
+               mt-16">
+
+    <div class="max-w-7xl
+                mx-auto
+                px-6
+                py-8
+                flex
+                flex-col
+                sm:flex-row
+                items-center
+                justify-between
+                gap-3">
+
+
+        <p class="text-sm text-slate-500">
+
+            AI Interview Preparation System
+
+        </p>
+
+
+        <p class="text-sm text-slate-400">
+
+            Answer carefully • Stay focused • Good luck
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     CODEMIRROR JAVASCRIPT
+========================================================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js">
+</script>
+
+
+<!-- Python -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js">
+</script>
+
+
+<!-- Java -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js">
+</script>
+
+
+<!-- JavaScript -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js">
+</script>
+
+
+
+<!-- =========================================================
+     MAIN JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        // =====================================================
+        // QUESTION INFORMATION
+        // =====================================================
+
+        const questionType =
+            "{{ question.question_type | default('Technical', true) }}";
+
+
+        const category =
+            "{{ question.category | default('Technical', true) }}";
+
+
+        const language =
+            "{{ question.language | default('Python', true) }}";
+
+
+
+        // =====================================================
+        // DOM ELEMENTS
+        // =====================================================
+
+        const timer =
+            document.getElementById("timer");
+
+
+        const timerContainer =
+            document.getElementById("timerContainer");
+
+
+        const form =
+            document.getElementById("answerForm");
+
+
+        const answer =
+            document.getElementById("studentAnswer");
+
+
+        const button =
+            document.getElementById("submitButton");
+
+
+        const violationBox =
+            document.getElementById("violationBox");
+
+
+        const violationMessage =
+            document.getElementById("violationMessage");
+
+
+        const violationCount =
+            document.getElementById("violationCount");
+
+
+        const cancelOverlay =
+            document.getElementById("cancelOverlay");
+
+
+        const codeEditorContainer =
+            document.getElementById("codeEditor");
+
+
+
+        // =====================================================
+        // SAFETY CHECK
+        // =====================================================
+
+        if (
+            !timer ||
+            !form ||
+            !answer ||
+            !button
+        ) {
+
+            console.error(
+                "Required interview elements are missing."
+            );
+
+            return;
+
+        }
+
+
+
+        // =====================================================
+        // TIMER SETTINGS
+        // =====================================================
+
+        let questionTime = 90;
+
+
+        /*
+         * HR = 60 seconds
+         */
+
+        if (
+
+            questionType.toLowerCase() === "hr"
+
+            ||
+
+            category.toLowerCase() === "hr"
+
+        ) {
+
+            questionTime = 60;
+
+        }
+
+
+        /*
+         * Coding = 180 seconds
+         */
+
+        else if (
+
+            questionType.toLowerCase() === "coding"
+
+            ||
+
+            category.toLowerCase() === "coding"
+
+        ) {
+
+            questionTime = 180;
+
+        }
+
+
+
+        // =====================================================
+        // VARIABLES
+        // =====================================================
+
+        let timeLeft =
+            questionTime;
+
+
+        let submitted =
+            false;
+
+
+        let interval =
+            null;
+
+
+        let editor =
+            null;
+
+
+        let violations =
+            0;
+
+
+        const maxViolations =
+            3;
+
+
+        let violationTimeout =
+            null;
+
+
+
+        // =====================================================
+        // FORMAT TIME
+        // =====================================================
+
+        function formatTime(seconds) {
+
+            const minutes =
+                Math.floor(seconds / 60);
+
+
+            const remaining =
+                seconds % 60;
+
+
+            return (
+
+                String(minutes).padStart(2, "0")
+
+                +
+
+                ":"
+
+                +
+
+                String(remaining).padStart(2, "0")
+
+            );
+
+        }
+
+
+
+        // =====================================================
+        // INITIAL TIMER
+        // =====================================================
+
+        timer.textContent =
+            formatTime(timeLeft);
+
+
+
+        // =====================================================
+        // CODEMIRROR
+        // =====================================================
+
+        if (
+
+            questionType.toLowerCase() === "coding"
+
+            &&
+
+            codeEditorContainer
+
+        ) {
+
+
+            let mode =
+                "text/plain";
+
+
+            // Python
+
+            if (
+                language.toLowerCase() === "python"
+            ) {
+
+                mode =
+                    "python";
+
+            }
+
+
+            // Java
+
+            else if (
+                language.toLowerCase() === "java"
+            ) {
+
+                mode =
+                    "text/x-java";
+
+            }
+
+
+            // JavaScript
+
+            else if (
+
+                language.toLowerCase() === "javascript"
+
+                ||
+
+                language.toLowerCase() === "js"
+
+            ) {
+
+                mode =
+                    "javascript";
+
+            }
+
+
+            // Create CodeMirror
+
+            editor =
+                CodeMirror(
+                    codeEditorContainer,
+                    {
+
+                        value: "",
+
+                        mode: mode,
+
+                        lineNumbers: true,
+
+                        indentUnit: 4,
+
+                        tabSize: 4,
+
+                        lineWrapping: true,
+
+                        autofocus: true
+
+                    }
+                );
+
+
+            editor.setSize(
+                "100%",
+                "400px"
+            );
+
+        }
+
+
+
+        // =====================================================
+        // CANCEL INTERVIEW
+        // =====================================================
+
+        function cancelInterview() {
+
+
+            if (submitted) {
+
+                return;
+
+            }
+
+
+            submitted =
+                true;
+
+
+            // Stop timer
+
+            clearInterval(
+                interval
+            );
+
+
+            // Disable CodeMirror
+
+            if (editor) {
+
+                editor.setOption(
+                    "readOnly",
+                    true
+                );
+
+            }
+
+
+            // Disable textarea
+
+            if (answer) {
+
+                answer.disabled =
+                    true;
+
+            }
+
+
+            // Disable button
+
+            if (button) {
+
+                button.disabled =
+                    true;
+
+
+                button.classList.add(
+                    "opacity-60",
+                    "cursor-not-allowed"
+                );
+
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-ban"></i> Interview Cancelled';
+
+            }
+
+
+            // Show overlay
+
+            if (cancelOverlay) {
+
+                cancelOverlay.classList.remove(
+                    "hidden"
+                );
+
+
+                cancelOverlay.classList.add(
+                    "flex"
+                );
+
+            }
+
+
+            // Redirect
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "{{ url_for('dashboard') }}";
+
+                },
+                2500
+            );
+
+        }
+
+
+
+        // =====================================================
+        // SHOW VIOLATION
+        // =====================================================
+
+        function showViolation(message) {
+
+
+            // Do nothing after submit
+
+            if (submitted) {
+
+                return;
+
+            }
+
+
+            // Increase count
+
+            violations++;
+
+
+            // Update UI
+
+            if (violationCount) {
+
+                violationCount.textContent =
+                    violations;
+
+            }
+
+
+            // Message
+
+            if (violationMessage) {
+
+                violationMessage.textContent =
+                    message
+                    +
+                    " Violation "
+                    +
+                    violations
+                    +
+                    " of "
+                    +
+                    maxViolations
+                    +
+                    ".";
+
+            }
+
+
+            // Show box
+
+            if (violationBox) {
+
+                violationBox.classList.remove(
+                    "hidden"
+                );
+
+
+                violationBox.classList.add(
+                    "violation-shake"
+                );
+
+            }
+
+
+            // Remove animation
+
+            setTimeout(
+                function () {
+
+                    if (violationBox) {
+
+                        violationBox.classList.remove(
+                            "violation-shake"
+                        );
+
+                    }
+
+                },
+                500
+            );
+
+
+            // Hide after 4 seconds
+
+            clearTimeout(
+                violationTimeout
+            );
+
+
+            violationTimeout =
+                setTimeout(
+                    function () {
+
+                        if (
+
+                            violations < maxViolations
+
+                            &&
+
+                            violationBox
+
+                        ) {
+
+                            violationBox.classList.add(
+                                "hidden"
+                            );
+
+                        }
+
+                    },
+                    4000
+                );
+
+
+
+            // =================================================
+            // SEND VIOLATION TO FLASK
+            // =================================================
+
+            fetch(
+                "{{ url_for('record_violation') }}",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            violation_type:
+                                message,
+
+                            violation_message:
+                                message
+
+                        })
+
+                }
+            )
+
+            .then(
+                function (response) {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Violation request failed."
+                        );
+
+                    }
+
+                    return response.json();
+
+                }
+            )
+
+            .then(
+                function (data) {
+
+                    console.log(
+                        "Violation response:",
+                        data
+                    );
+
+
+                    // Database count
+
+                    if (
+
+                        data.success
+
+                        &&
+
+                        typeof data.violation_count
+                        !==
+                        "undefined"
+
+                    ) {
+
+                        violations =
+                            Number(
+                                data.violation_count
+                            );
+
+
+                        if (violationCount) {
+
+                            violationCount.textContent =
+                                violations;
+
+                        }
+
+                    }
+
+
+                    // Cancelled from Flask
+
+                    if (
+                        data.cancelled
+                    ) {
+
+                        cancelInterview();
+
+                    }
+
+                }
+            )
+
+            .catch(
+                function (error) {
+
+                    console.error(
+                        "Violation API error:",
+                        error
+                    );
+
+                }
+            );
+
+
+
+            // =================================================
+            // LOCAL SAFETY CHECK
+            // =================================================
+
+            if (
+                violations >= maxViolations
+            ) {
+
+                cancelInterview();
+
+            }
+
+        }
+
+
+
+        // =====================================================
+        // TAB SWITCH DETECTION
+        // =====================================================
+
+        document.addEventListener(
+            "visibilitychange",
+            function () {
+
+
+                if (
+
+                    document.hidden
+
+                    &&
+
+                    !submitted
+
+                ) {
+
+                    showViolation(
+                        "You left the interview screen."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        // =====================================================
+        // WINDOW BLUR DETECTION
+        // =====================================================
+
+        window.addEventListener(
+            "blur",
+            function () {
+
+
+                if (!submitted) {
+
+                    showViolation(
+                        "Interview window lost focus."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        // =====================================================
+        // COPY
+        // =====================================================
+
+        document.addEventListener(
+            "copy",
+            function (event) {
+
+
+                if (submitted) {
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+
+                showViolation(
+                    "Copying text is not allowed during the interview."
+                );
+
+            }
+        );
+
+
+
+        // =====================================================
+        // PASTE
+        // =====================================================
+
+        document.addEventListener(
+            "paste",
+            function (event) {
+
+
+                if (submitted) {
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+
+                showViolation(
+                    "Pasting is not allowed during the interview."
+                );
+
+            }
+        );
+
+
+
+        // =====================================================
+        // CUT
+        // =====================================================
+
+        document.addEventListener(
+            "cut",
+            function (event) {
+
+
+                if (submitted) {
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+
+                showViolation(
+                    "Cutting text is not allowed during the interview."
+                );
+
+            }
+        );
+
+
+
+        // =====================================================
+        // RIGHT CLICK
+        // =====================================================
+
+        document.addEventListener(
+            "contextmenu",
+            function (event) {
+
+
+                if (submitted) {
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+            }
+        );
+
+
+
+        // =====================================================
+        // KEYBOARD SHORTCUTS
+        // =====================================================
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+
+                if (submitted) {
+
+                    return;
+
+                }
+
+
+                const ctrl =
+                    event.ctrlKey;
+
+
+                const command =
+                    event.metaKey;
+
+
+                const key =
+                    event.key.toLowerCase();
+
+
+
+                // Copy
+
+                if (
+
+                    (ctrl || command)
+
+                    &&
+
+                    key === "c"
+
+                ) {
+
+                    event.preventDefault();
+
+
+                    showViolation(
+                        "Copying is not allowed during the interview."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                // Paste
+
+                if (
+
+                    (ctrl || command)
+
+                    &&
+
+                    key === "v"
+
+                ) {
+
+                    event.preventDefault();
+
+
+                    showViolation(
+                        "Pasting is not allowed during the interview."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                // Cut
+
+                if (
+
+                    (ctrl || command)
+
+                    &&
+
+                    key === "x"
+
+                ) {
+
+                    event.preventDefault();
+
+
+                    showViolation(
+                        "Cutting is not allowed during the interview."
+                    );
+
+
+                    return;
+
+                }
+
+            }
+        );
+
+
+
+        // =====================================================
+        // FORM SUBMIT
+        // =====================================================
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+
+                // Already submitted
+
+                if (submitted) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+
+                // Coding answer
+
+                if (
+
+                    editor
+
+                    &&
+
+                    answer
+
+                ) {
+
+                    answer.value =
+                        editor.getValue();
+
+                }
+
+
+                // Check empty answer
+
+                if (
+
+                    !answer.value.trim()
+
+                ) {
+
+                    event.preventDefault();
+
+
+                    alert(
+                        "Please enter your answer before submitting."
+                    );
+
+
+                    return;
+
+                }
+
+
+                // Mark submitted
+
+                submitted =
+                    true;
+
+
+                // Stop timer
+
+                clearInterval(
+                    interval
+                );
+
+
+                // Disable editor
+
+                if (editor) {
+
+                    editor.setOption(
+                        "readOnly",
+                        true
+                    );
+
+                }
+
+
+                // Disable button
+
+                button.disabled =
+                    true;
+
+
+                button.classList.add(
+                    "opacity-60",
+                    "cursor-not-allowed"
+                );
+
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+            }
+        );
+
+
+
+        // =====================================================
+        // TIMER
+        // =====================================================
+
+        function startTimer() {
+
+
+            clearInterval(
+                interval
+            );
+
+
+            interval =
+                setInterval(
+                    function () {
+
+
+                        if (submitted) {
+
+                            clearInterval(
+                                interval
+                            );
+
+                            return;
+
+                        }
+
+
+                        timeLeft--;
+
+
+                        if (
+                            timeLeft < 0
+                        ) {
+
+                            timeLeft =
+                                0;
+
+                        }
+
+
+                        timer.textContent =
+                            formatTime(timeLeft);
+
+
+
+                        // =================================================
+                        // ORANGE WARNING
+                        // =================================================
+
+                        if (
+
+                            timeLeft <= 20
+
+                            &&
+
+                            timeLeft > 10
+
+                        ) {
+
+                            timer.classList.remove(
+                                "text-slate-900",
+                                "text-red-600"
+                            );
+
+
+                            timer.classList.add(
+                                "text-orange-500",
+                                "timer-warning"
+                            );
+
+                        }
+
+
+
+                        // =================================================
+                        // RED WARNING
+                        // =================================================
+
+                        if (
+
+                            timeLeft <= 10
+
+                            &&
+
+                            timeLeft > 0
+
+                        ) {
+
+                            timer.classList.remove(
+                                "text-slate-900",
+                                "text-orange-500"
+                            );
+
+
+                            timer.classList.add(
+                                "text-red-600",
+                                "timer-warning"
+                            );
+
+
+                            if (timerContainer) {
+
+                                timerContainer.classList.add(
+                                    "border-red-300"
+                                );
+
+                            }
+
+                        }
+
+
+
+                        // =================================================
+                        // TIME OVER
+                        // =================================================
+
+                        if (
+                            timeLeft <= 0
+                        ) {
+
+
+                            clearInterval(
+                                interval
+                            );
+
+
+                            if (!submitted) {
+
+
+                                /*
+                                 * Copy CodeMirror answer
+                                 */
+
+                                if (
+
+                                    editor
+
+                                    &&
+
+                                    answer
+
+                                ) {
+
+                                    answer.value =
+                                        editor.getValue();
+
+                                }
+
+
+                                /*
+                                 * Mark submitted
+                                 */
+
+                                submitted =
+                                    true;
+
+
+                                /*
+                                 * Disable button
+                                 */
+
+                                button.disabled =
+                                    true;
+
+
+                                button.classList.add(
+                                    "opacity-60",
+                                    "cursor-not-allowed"
+                                );
+
+
+                                button.innerHTML =
+                                    '<i class="fa-solid fa-clock"></i> Time Over';
+
+
+                                /*
+                                 * Submit form
+                                 */
+
+                                form.submit();
+
+                            }
+
+                        }
+
+                    },
+                    1000
+                );
+
+        }
+
+
+
+        // =====================================================
+        // START TIMER
+        // =====================================================
+
+        startTimer();
+
+
+
+        // =====================================================
+        // PREVENT ACCIDENTAL PAGE LEAVE
+        // =====================================================
+
+        window.addEventListener(
+            "beforeunload",
+            function (event) {
+
+
+                if (!submitted) {
+
+                    event.preventDefault();
+
+
+                    event.returnValue =
+                        "";
+
+                }
+
+            }
+        );
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

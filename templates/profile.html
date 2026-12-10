@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | AI Interview Preparation System</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body class="bg-[#f7f7f5] text-slate-800 min-h-screen">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="w-full border-b border-slate-200 bg-[#f7f7f5]/90 backdrop-blur-md sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+
+        <!-- LOGO -->
+
+        <a href="{{ url_for('dashboard') }}"
+           class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-bold text-xl leading-tight text-slate-900">
+
+                    AI Interview Prep
+
+                </p>
+
+                <p class="text-xs text-slate-500 mt-1">
+
+                    Preparation System
+
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="hidden md:flex items-center gap-7">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="text-slate-500 hover:text-slate-900 transition">
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('history') }}"
+               class="text-slate-500 hover:text-slate-900 transition">
+
+                History
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}"
+               class="font-semibold text-slate-900">
+
+                Profile
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-100 transition">
+
+                <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="max-w-6xl mx-auto px-6 py-10">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <section class="mb-10">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-sm text-slate-500">
+
+            <i class="fa-solid fa-user"></i>
+
+            Account Information
+
+        </div>
+
+
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mt-6">
+
+            My Profile
+
+        </h1>
+
+
+        <p class="text-slate-500 text-lg mt-3">
+
+            View and manage your personal and academic information.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- ================= FLASH MESSAGES ================= -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="mb-6 px-5 py-4 rounded-xl border
+
+                    {% if category == 'success' %}
+
+                        bg-green-50 border-green-200 text-green-700
+
+                    {% elif category == 'danger' %}
+
+                        bg-red-50 border-red-200 text-red-700
+
+                    {% else %}
+
+                        bg-yellow-50 border-yellow-200 text-yellow-700
+
+                    {% endif %}
+
+                ">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- ================= PROFILE CARD ================= -->
+
+    <section class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+
+
+        <!-- PROFILE TOP -->
+
+        <div class="p-8 md:p-10 border-b border-slate-100">
+
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+
+
+                <div class="flex items-center gap-5">
+
+
+                    <!-- AVATAR -->
+
+                    <div class="w-20 h-20 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-3xl font-bold">
+
+                        {{ user.full_name[0] | upper }}
+
+                    </div>
+
+
+                    <!-- USER DETAILS -->
+
+                    <div>
+
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+
+                            {{ user.full_name }}
+
+                        </h2>
+
+
+                        <p class="text-slate-500 mt-2">
+
+                            {{ user.email }}
+
+                        </p>
+
+
+                        <div class="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-lg bg-slate-100 text-sm text-slate-600">
+
+                            <i class="fa-solid fa-user-graduate"></i>
+
+                            {{ user.user_type or "Student" }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EDIT BUTTON -->
+
+                <a href="{{ url_for('edit_profile') }}"
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-semibold transition">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Edit Profile
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <div class="p-8 md:p-10">
+
+
+            <h3 class="text-xl font-bold text-slate-900 mb-6">
+
+                Personal & Academic Information
+
+            </h3>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                <!-- FULL NAME -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-regular fa-user"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+
+                                Full Name
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1">
+
+                                {{ user.full_name }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                        </div>
+
+
+                        <div class="min-w-0">
+
+                            <p class="text-sm text-slate-500">
+
+                                Email Address
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1 break-all">
+
+                                {{ user.email }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COLLEGE -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-solid fa-building-columns"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+
+                                College
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1">
+
+                                {{ user.college or "Not added" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BRANCH -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-solid fa-code"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+
+                                Branch
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1">
+
+                                {{ user.branch or "Not added" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GRADUATION -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+
+                                Graduation Year
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1">
+
+                                {{ user.graduation_year or "Not added" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-sm transition">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p class="text-sm text-slate-500">
+
+                                Account Type
+
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-1">
+
+                                {{ user.user_type or "Student" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACCOUNT CREATED -->
+
+            {% if user.created_at %}
+
+            <div class="mt-8 pt-6 border-t border-slate-100">
+
+                <p class="text-sm text-slate-500">
+
+                    <i class="fa-regular fa-calendar mr-2"></i>
+
+                    Member since
+
+                    <span class="font-medium text-slate-700">
+
+                        {{ user.created_at.strftime('%d %B %Y') }}
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-slate-200 mt-16">
+
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+
+        <p class="text-sm text-slate-500">
+
+            © 2026 AI Interview Preparation System
+
+        </p>
+
+        <p class="text-xs text-slate-400 mt-2">
+
+            Built with Flask • MySQL • Groq AI • Tailwind CSS
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
